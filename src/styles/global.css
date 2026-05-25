@@ -1,0 +1,224 @@
+/* ============================================
+   OLEA — Mediterranean kitchen design system
+   Warm cream theme. Editorial serif typography.
+   Completely distinct from the SaaS / portfolio.
+   ============================================ */
+
+:root {
+  /* palette */
+  --bg: #fbf7f1;          /* warm cream */
+  --bg-deep: #f5efe5;     /* slightly deeper cream */
+  --surface: #ffffff;
+  --border: rgba(26, 31, 20, 0.1);
+  --border-strong: rgba(26, 31, 20, 0.2);
+  --text: #1a1f14;        /* near-black olive */
+  --text-dim: #4d5043;
+  --text-mute: #8a8675;
+
+  /* accents */
+  --olive: #4a5d3a;
+  --olive-dark: #364528;
+  --terracotta: #c57b57;
+  --terracotta-dark: #a8623f;
+  --gold: #b89968;
+
+  /* type */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* layout */
+  --container: 1240px;
+  --container-narrow: 980px;
+  --radius: 4px;          /* very subtle, editorial feel */
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 16px;
+  overflow-x: hidden;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; background: none; border: none; color: inherit; cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+
+::selection { background: var(--olive); color: var(--bg); }
+
+/* ============== Layout primitives ============== */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+@media (max-width: 640px) {
+  .container,
+  .container-narrow { padding: 0 22px; }
+}
+
+section {
+  position: relative;
+  padding: 120px 0;
+}
+
+@media (max-width: 768px) { section { padding: 80px 0; } }
+@media (max-width: 480px) { section { padding: 64px 0; } }
+
+/* ============== Typography ============== */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 600;
+}
+
+.eyebrow::before {
+  content: '— ';
+  margin-right: 4px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  margin: 20px 0 18px;
+  color: var(--text);
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--terracotta);
+  font-weight: 500;
+}
+
+.section-subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.8vw, 1.4rem);
+  font-style: italic;
+  color: var(--text-dim);
+  max-width: 640px;
+  line-height: 1.55;
+}
+
+.section-header {
+  margin-bottom: 72px;
+  text-align: center;
+}
+
+.section-header.left {
+  text-align: left;
+}
+
+.section-header.center .section-subtitle {
+  margin: 0 auto;
+}
+
+/* ============== Buttons ============== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 32px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: all 0.3s var(--ease);
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 0; /* sharp, editorial */
+}
+
+.btn-primary {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.btn-primary:hover {
+  background: var(--olive);
+  border-color: var(--olive);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost:hover {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+/* ============== Decorative divider ============== */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.divider span {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--text-mute);
+  font-size: 14px;
+}
+
+/* ============== Reveal helper ============== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}

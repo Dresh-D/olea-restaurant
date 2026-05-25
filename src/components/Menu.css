@@ -1,0 +1,128 @@
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 56px;
+  margin-bottom: 56px;
+}
+
+@media (max-width: 900px) {
+  .menu-grid { grid-template-columns: 1fr; gap: 48px; }
+}
+
+.cat-header {
+  margin-bottom: 28px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 18px;
+}
+
+.cat-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--olive);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.cat-sub {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.dishes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.dish-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.dish-name {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.dish-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--border-strong);
+  position: relative;
+  top: -3px;
+}
+
+.dish-price {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.dish-desc {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.dish-tag {
+  display: inline-grid;
+  place-items: center;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--olive);
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.dish-tag.inline {
+  position: relative;
+  top: -1px;
+}
+
+.menu-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.menu-footnote .sep {
+  color: var(--text-mute);
+  margin: 0 4px;
+}
+
+@media (max-width: 540px) {
+  .menu-footnote {
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+  }
+  .menu-footnote .sep { display: none; }
+}
